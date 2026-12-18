@@ -2,7 +2,10 @@ package main
 
 import (
 	"fmt"
+	"os"
 	"os/user"
+
+	"sato/repl"
 )
 
 func main() {
@@ -10,6 +13,8 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	fmt.Printf(user.Gid)
-	fmt.Printf(user.Name)
+	fmt.Printf("Hello %s! This is the Monkey programming language!\n",
+		user.Username)
+	fmt.Printf("Feel free to type in commands\n")
+	repl.Start(os.Stdin, os.Stdout)
 }

@@ -1,5 +1,7 @@
 package lexer
 
+// token生成機
+
 import (
 	"sato/calculate"
 	"sato/token"
@@ -86,7 +88,6 @@ func (l *Lexer) NextToken() token.Token {
 
 	l.readChar()
 	return tok
-
 }
 
 func (l *Lexer) skipWhitespace() {
@@ -97,16 +98,16 @@ func (l *Lexer) skipWhitespace() {
 
 // 次の文字にアドレスと値を移動する
 func (l *Lexer) readChar() {
-	//現在のバイトのアドレスが入力テキストの長さを超えている、場合0
+	// 現在のバイトのアドレスが入力テキストの長さを超えている、場合0
 	if l.readPosition >= len(l.input) {
 		l.ch = 0
 	} else {
-		//次のアドレスにあるデータを取得
+		// 次のアドレスにあるデータを取得
 		l.ch = l.input[l.readPosition]
 	}
-	//現在のアドレスに次のアドレスだったものを入れる
+	// 現在のアドレスに次のアドレスだったものを入れる
 	l.position = l.readPosition
-	//次のバイトのアドレスを示すものをプラス1
+	// 次のバイトのアドレスを示すものをプラス1
 	l.readPosition += 1
 }
 
